@@ -260,15 +260,43 @@ function saveDraft(){
 function update(){const total=panels.length-1,pct=Math.round(index/total*100);document.getElementById('fill').style.width=pct+'%';document.getElementById('plabel').textContent=index<total?`Fase ${index+1} / ${total}`:'Completato'}
 function selectNps(btn,v){document.querySelectorAll('#nps button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');data.nps=v}
 function contact(v){document.getElementById('contacts').style.display=v?'grid':'none'}
-function sendFeedback(){
- data.commento=document.getElementById('commento').value;
- data.valutazioni={};document.querySelectorAll('input[type=range]').forEach(r=>data.valutazioni[r.dataset.name]=r.value);
- ['nome','telefono','email','azienda','ruolo'].forEach(id=>data[id]=document.getElementById(id).value);
- const lines=['NUOVO FEEDBACK LEADER SERVICE',''];
- Object.entries(data).forEach(([k,v])=>lines.push(k.toUpperCase()+': '+(typeof v==='object'?JSON.stringify(v,null,2):v)));
- const body=encodeURIComponent(lines.join('\n'));
- window.location.href='mailto:info@leader-servicesrl.com?subject=Nuovo feedback Leader Experience&body='+body;
- setTimeout(()=>show(panels.length-1),450);
+async function sendFeedback(){
+  data.commento=document.getElementById('commento').value;
+  data.valutazioni={};
+  document.querySelectorAll('input[type=range]').forEach(r=>{
+    data.valutazioni[r.dataset.name]=r.value;
+  });
+  ['nome','telefono','email','azienda','ruolo'].forEach(id=>{
+    const el=document.getElementById(id);
+    data[id]=el ? el.value : '';
+  });
+  data.timestamp=new Date().toISOString();
+
+  const sendButton = document.querySelector('button[onclick="sendFeedback()"]');
+  const originalText = sendButton ? sendButton.textContent : '';
+  if(sendButton){
+    sendButton.disabled=true;
+    sendButton.textContent='Invio in corso...';
+  }
+
+  try{
+    await fetch(APPS_SCRIPT_URL,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(data)
+    });
+
+    localStorage.removeItem('leaderExperienceDraft');
+    show(panels.length-1);
+  }catch(error){
+    alert('Non è stato possibile inviare il questionario. Controlla la connessione e riprova.');
+  }finally{
+    if(sendButton){
+      sendButton.disabled=false;
+      sendButton.textContent=originalText;
+    }
+  }
 }
 
 window.addEventListener('load',()=>{
