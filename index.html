@@ -4,97 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leader Experience</title>
-
 <style>
 :root{
- --bg:#eef8fc; --panel:#ffffff; --panel2:#f4fbfe; --cyan:#39bce8;
- --blue:#168fd1; --deep:#0e5485; --text:#173348; --muted:#638297;
- --line:#b8e2f2; --soft:#dff4fb; --yellow:#f4c400; --yellow2:#ffd83d;
+ --bg:#eef8fc;--panel:#fff;--panel2:#f4fbfe;--cyan:#39bce8;--blue:#168fd1;
+ --deep:#0e5485;--text:#173348;--muted:#638297;--line:#b8e2f2;--soft:#dff4fb;
+ --yellow:#f4c400;--yellow2:#ffd83d;--danger:#b42318;--ok:#067647
 }
 *{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;font-family:Segoe UI,Arial,sans-serif;color:var(--text);
- background:
- radial-gradient(circle at 10% 8%,rgba(57,188,232,.18),transparent 25%),
- radial-gradient(circle at 88% 20%,rgba(22,143,209,.12),transparent 24%),
- linear-gradient(145deg,#ffffff,#eef9fd 55%,#e5f4fa);
-}
+body{margin:0;min-height:100vh;font-family:Segoe UI,Arial,sans-serif;color:var(--text);
+background:radial-gradient(circle at 10% 8%,rgba(57,188,232,.18),transparent 25%),
+radial-gradient(circle at 88% 20%,rgba(22,143,209,.12),transparent 24%),
+linear-gradient(145deg,#fff,#eef9fd 55%,#e5f4fa)}
 main{max-width:900px;margin:auto;padding:24px 16px 60px}
 header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:20px}
 .logo{background:#fff;border-radius:18px;padding:10px 15px;box-shadow:0 14px 42px rgba(20,105,155,.14);border:1px solid #d8eef7}
 .logo img{display:block;width:255px;max-width:66vw}
 .portal{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--deep);font-weight:700}
-.hero,.panel{
- border:1px solid var(--line);
- background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(244,251,254,.98));
- border-radius:28px;box-shadow:0 20px 60px rgba(23,102,150,.14)
-}
+.hero,.panel{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(244,251,254,.98));border-radius:28px;box-shadow:0 20px 60px rgba(23,102,150,.14)}
 .hero{padding:42px;position:relative;overflow:hidden}
-.hero:after{
- content:"";position:absolute;right:-110px;top:-130px;width:330px;height:330px;
- border:1px solid rgba(57,188,232,.22);border-radius:50%;
- box-shadow:0 0 0 38px rgba(57,188,232,.045),0 0 0 76px rgba(22,143,209,.025)
-}
+.hero:after{content:"";position:absolute;right:-110px;top:-130px;width:330px;height:330px;border:1px solid rgba(57,188,232,.22);border-radius:50%;box-shadow:0 0 0 38px rgba(57,188,232,.045),0 0 0 76px rgba(22,143,209,.025)}
 .eyebrow{color:#b68d00;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800}
 h1{font-size:clamp(38px,7vw,66px);line-height:.98;margin:12px 0 20px;max-width:690px;color:var(--deep)}
-.hero p,.hint{color:var(--muted);line-height:1.6}
-.hero p{font-size:18px;max-width:660px}
+.hero p,.hint{color:var(--muted);line-height:1.6}.hero p{font-size:18px;max-width:660px}
 .badges{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
 .badge{padding:10px 13px;border:1px solid #c7e8f5;border-radius:999px;background:#f5fcff;font-size:13px;color:#315f79}
-button{font:inherit}
-.btn{border:0;border-radius:14px;padding:15px 24px;font-weight:800;cursor:pointer}
+button{font:inherit}.btn{border:0;border-radius:14px;padding:15px 24px;font-weight:800;cursor:pointer}
 .btn-primary{background:linear-gradient(90deg,var(--yellow2),var(--yellow));color:#173348;box-shadow:0 12px 28px rgba(244,196,0,.24)}
 .btn-secondary{background:white;border:1px solid #b9dce9;color:var(--deep)}
-#questionnaire{display:none;margin-top:20px}
-.progressrow{display:flex;align-items:center;gap:12px;margin:0 3px 16px}
-.track{height:7px;border-radius:99px;background:#d8edf5;flex:1;overflow:hidden}
-.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow));transition:.3s}
+.btn-small{padding:10px 14px;border-radius:11px}
+#questionnaire{display:none;margin-top:20px}.progressrow{display:flex;align-items:center;gap:12px;margin:0 3px 16px}
+.track{height:7px;border-radius:99px;background:#d8edf5;flex:1;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow));transition:.3s}
 .progresslabel{font-size:12px;color:var(--muted);min-width:76px;text-align:right}
-.panel{display:none;padding:32px}
-.panel.active{display:block;animation:show .3s ease}
+.panel{display:none;padding:32px}.panel.active{display:block;animation:show .3s ease}
 @keyframes show{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .step{color:var(--blue);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
 h2{font-size:29px;margin:8px 0;color:var(--deep)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
-.option{
- padding:16px;border-radius:15px;border:1px solid #c8e7f3;background:#f8fdff;
- color:#244f68;text-align:left;cursor:pointer;transition:.18s
-}
-.option:hover,.option.selected{
- border-color:var(--yellow);
- background:linear-gradient(135deg,rgba(255,216,61,.22),rgba(57,188,232,.10));
- box-shadow:inset 0 0 0 1px rgba(57,188,232,.10)
-}
-.slider{margin:20px 0 24px}
-.sliderhead{display:flex;justify-content:space-between;margin-bottom:8px}
-.value{font-size:22px;color:#b68d00;font-weight:800}
+.option{padding:16px;border-radius:15px;border:1px solid #c8e7f3;background:#f8fdff;color:#244f68;text-align:left;cursor:pointer;transition:.18s}
+.option:hover,.option.selected{border-color:var(--yellow);background:linear-gradient(135deg,rgba(255,216,61,.22),rgba(57,188,232,.10));box-shadow:inset 0 0 0 1px rgba(57,188,232,.10)}
+.slider{margin:20px 0 24px}.sliderhead{display:flex;justify-content:space-between;margin-bottom:8px}.value{font-size:22px;color:#b68d00;font-weight:800}
 input[type=range]{width:100%;accent-color:var(--yellow)}
 .scale{display:flex;justify-content:space-between;color:#7895a7;font-size:11px}
-.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:7px;margin-top:22px}
-.nps button{aspect-ratio:1;border-radius:10px;border:1px solid #c8e7f3;background:#f8fdff;color:var(--deep);cursor:pointer}
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:7px;margin-top:22px}.nps button{aspect-ratio:1;border-radius:10px;border:1px solid #c8e7f3;background:#f8fdff;color:var(--deep);cursor:pointer}
 .nps button.selected{background:var(--yellow);color:#173348;border-color:var(--yellow);font-weight:800}
-textarea,input[type=text],input[type=email],input[type=tel]{
- width:100%;background:#fbfeff;border:1px solid #c4e2ee;border-radius:14px;
- padding:15px;color:var(--text);font:inherit;outline:none
-}
-textarea{min-height:155px;resize:vertical}
-textarea:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(57,188,232,.12)}
-.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
-.contacts{display:none;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.complete{text-align:center;padding:48px 24px}
-.check{width:88px;height:88px;border:2px solid var(--yellow);border-radius:50%;display:grid;place-items:center;margin:0 auto 22px;box-shadow:0 0 28px rgba(57,188,232,.18);background:#f7fdff}
+textarea,input[type=text],input[type=email],input[type=tel]{width:100%;background:#fbfeff;border:1px solid #c4e2ee;border-radius:14px;padding:15px;color:var(--text);font:inherit;outline:none}
+textarea{min-height:155px;resize:vertical}textarea:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(57,188,232,.12)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}.contacts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.complete{text-align:center;padding:48px 24px}.check{width:88px;height:88px;border:2px solid var(--yellow);border-radius:50%;display:grid;place-items:center;margin:0 auto 22px;box-shadow:0 0 28px rgba(57,188,232,.18);background:#f7fdff}
 .check:after{content:"";width:34px;height:17px;border-left:3px solid #d3a900;border-bottom:3px solid #d3a900;transform:rotate(-45deg) translate(2px,-2px)}
-.note{font-size:12px;color:#7893a5;margin-top:16px}
-.required-note{font-size:12px;color:#9a7600;margin:12px 0}
+.note{font-size:12px;color:#7893a5;margin-top:16px}.required-note{font-size:12px;color:#9a7600;margin:12px 0}
 .field-error{border-color:#d99b00!important;box-shadow:0 0 0 3px rgba(244,196,0,.15)!important}
+.error{color:var(--danger);font-weight:700}.success{color:var(--ok);font-weight:700}
+.tech-wrap{display:none;margin-top:18px}.tech-card{background:#fbfeff;border:1px solid #c8e7f3;border-radius:18px;padding:18px;margin-top:14px}
+.tech-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.tech-title{font-weight:800;color:var(--deep)}
+.tech-fields{display:grid;grid-template-columns:1fr;gap:12px}.tech-comment{min-height:90px}
 footer{text-align:center;color:#69889b;font-size:12px;margin-top:25px}
-@media(max-width:650px){
- header{flex-direction:column;align-items:flex-start}
- .hero{padding:28px 21px}.panel{padding:23px 18px}.grid{grid-template-columns:1fr}
- .nps{grid-template-columns:repeat(6,1fr)}.contacts{grid-template-columns:1fr}
-}
+@media(max-width:650px){header{flex-direction:column;align-items:flex-start}.hero{padding:28px 21px}.panel{padding:23px 18px}.grid{grid-template-columns:1fr}.nps{grid-template-columns:repeat(6,1fr)}.contacts{grid-template-columns:1fr}}
 </style>
-
 </head>
 <body>
 <main>
@@ -107,22 +73,18 @@ footer{text-align:center;color:#69889b;font-size:12px;margin-top:25px}
  <div class="eyebrow">Leader Experience</div>
  <h1>La tua esperienza guida il nostro miglioramento.</h1>
  <p>Valuta Leader Service nel suo complesso: organizzazione, qualità, personale operativo, segreteria, presa appuntamenti, gestione dei contatti, contabilità e rapporto qualità/prezzo. La compilazione richiede meno di due minuti.</p>
- <div class="badges">
-   <span class="badge">Questionario aziendale</span>
-   <span class="badge">Compilazione interattiva</span>
-   <span class="badge">Dati riservati</span>
- </div>
+ <div class="badges"><span class="badge">Questionario aziendale</span><span class="badge">Compilazione interattiva</span><span class="badge">Una sola compilazione</span></div>
  <button class="btn btn-primary" onclick="start()">Inizia la valutazione</button>
+ <p id="alreadyMsg" class="note error" style="display:none"></p>
 </section>
 
 <section id="questionnaire">
  <div class="progressrow"><div class="track"><div class="fill" id="fill"></div></div><div class="progresslabel" id="plabel"></div></div>
 
  <article class="panel active">
-  <div class="step">01 / Dati del compilatore</div>
-  <h2>Prima di iniziare</h2>
+  <div class="step">01 / Dati del compilatore</div><h2>Prima di iniziare</h2>
   <p class="hint">Indica i riferimenti utili per associare correttamente il feedback.</p>
-  <div class="contacts" style="display:grid">
+  <div class="contacts">
    <input id="nome" type="text" placeholder="Nome e cognome *" required>
    <input id="azienda" type="text" placeholder="Condominio / Azienda *" required>
    <input id="ruolo" type="text" placeholder="Ruolo (es. amministratore, condomino, referente)">
@@ -140,7 +102,7 @@ footer{text-align:center;color:#69889b;font-size:12px;margin-top:25px}
    <button class="option">Prima esperienza</button><button class="option">Meno di un anno</button>
    <button class="option">Da 1 a 3 anni</button><button class="option">Oltre 3 anni</button>
   </div>
-  <div class="nav"><span></span><button class="btn btn-primary" onclick="next()">Continua</button></div>
+  <div class="nav"><button class="btn btn-secondary" onclick="prev()">Indietro</button><button class="btn btn-primary" onclick="next()">Continua</button></div>
  </article>
 
  <article class="panel">
@@ -182,134 +144,166 @@ footer{text-align:center;color:#69889b;font-size:12px;margin-top:25px}
  </article>
 
  <article class="panel">
-  <div class="step">07 / Miglioramento</div><h2>Qual è il suggerimento più utile?</h2>
+  <div class="step">07 / Tecnici</div><h2>Desideri valutare anche i tecnici intervenuti?</h2>
+  <p class="hint">La sezione è facoltativa. Puoi inserire uno o più nominativi e valutarli separatamente.</p>
+  <div class="grid one" id="techChoice">
+    <button class="option" type="button" onclick="toggleTech(false,this)">No</button>
+    <button class="option" type="button" onclick="toggleTech(true,this)">Sì</button>
+  </div>
+  <div class="tech-wrap" id="techWrap">
+    <div id="techList"></div>
+    <button type="button" class="btn btn-secondary btn-small" onclick="addTechnician()">+ Aggiungi un altro tecnico</button>
+  </div>
+  <div class="nav"><button class="btn btn-secondary" onclick="prev()">Indietro</button><button class="btn btn-primary" onclick="nextFromTech()">Continua</button></div>
+ </article>
+
+ <article class="panel">
+  <div class="step">08 / Miglioramento</div><h2>Qual è il suggerimento più utile?</h2>
   <p class="hint">Segnalaci un aspetto da migliorare o un’esperienza che desideri condividere.</p>
   <textarea id="commento" placeholder="Scrivi qui il tuo contributo..."></textarea>
   <div class="nav"><button class="btn btn-secondary" onclick="prev()">Indietro</button><button class="btn btn-primary" onclick="next()">Continua</button></div>
  </article>
 
  <article class="panel">
-  <div class="step">08 / Ricontatto</div><h2>Desideri essere ricontattato?</h2>
+  <div class="step">09 / Ricontatto</div><h2>Desideri essere ricontattato?</h2>
   <p class="hint">Facoltativo. I dati saranno utilizzati esclusivamente per rispondere alla richiesta.</p>
   <div class="grid one" data-key="ricontatto">
-   <button class="option" onclick="contact(false)">No</button><button class="option" onclick="contact(true)">Sì</button>
+   <button class="option">No</button><button class="option">Sì</button>
   </div>
-
-  <div class="nav"><button class="btn btn-secondary" onclick="prev()">Indietro</button><button class="btn btn-primary" onclick="sendFeedback()">Invia feedback</button></div>
-  <div class="note">Le risposte vengono salvate e inviate automaticamente a Leader Service.</div>
+  <div class="nav"><button class="btn btn-secondary" onclick="prev()">Indietro</button><button id="sendBtn" class="btn btn-primary" onclick="sendFeedback()">Invia feedback</button></div>
+  <div id="sendMsg" class="note">Le risposte vengono salvate e inviate automaticamente a Leader Service.</div>
  </article>
 
  <article class="panel complete">
   <div class="check"></div><div class="step">Procedura completata</div>
   <h2>Grazie per il tuo contributo.</h2>
   <p class="hint">La tua opinione aiuta Leader Service a migliorare la qualità dei servizi.</p>
-  <button class="btn btn-secondary" onclick="location.reload()">Nuova compilazione</button>
  </article>
 </section>
 <footer>Leader Service S.r.l. - Leader Experience - 2026</footer>
 </main>
 
 <script>
-/* ===== CONFIGURAZIONE FACILE =====
-   Puoi modificare questi valori anche in futuro. */
-const CONFIG = {
-  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbzAeku-Z9A33RttXxa7smm5sZFRMwZ_K1vjoJ99UbcxKzxASy4mHWiOk7dz7qjBWrmqcA/exec',
-  emailDestinatario: 'info@leader-servicesrl.com',
-  nomeAzienda: 'Leader Service S.r.l.'
+const CONFIG={
+ appsScriptUrl:'https://script.google.com/macros/s/AKfycbzAeku-Z9A33RttXxa7smm5sZFRMwZ_K1vjoJ99UbcxKzxASy4mHWiOk7dz7qjBWrmqcA/exec'
 };
-const APPS_SCRIPT_URL = CONFIG.appsScriptUrl;
-let index=0; const data={}; const panels=[...document.querySelectorAll('.panel')];
+const APPS_SCRIPT_URL=CONFIG.appsScriptUrl;
+let index=0, techEnabled=null, techCounter=0;
+const data={}, panels=[...document.querySelectorAll('.panel')];
 const labels=['Professionalità del personale','Qualità dei servizi','Puntualità','Organizzazione generale','Segreteria e presa appuntamenti','Gestione dei contatti e comunicazione','Contabilità e assistenza amministrativa','Rapporto qualità/prezzo'];
+
 document.getElementById('sliders').innerHTML=labels.map((x,i)=>`
 <div class="slider"><div class="sliderhead"><span>${x}</span><span class="value" id="v${i}">8.0</span></div>
 <input type="range" min="0" max="10" value="8" step=".5" data-name="${x}" oninput="document.getElementById('v${i}').textContent=Number(this.value).toFixed(1)">
 <div class="scale"><span>Da migliorare</span><span>Eccellente</span></div></div>`).join('');
-document.getElementById('nps').innerHTML=Array.from({length:11},(_,i)=>`<button onclick="selectNps(this,${i})">${i}</button>`).join('');
+document.getElementById('nps').innerHTML=Array.from({length:11},(_,i)=>`<button type="button" onclick="selectNps(this,${i})">${i}</button>`).join('');
 
-document.querySelectorAll('.one').forEach(g=>g.addEventListener('click',e=>{if(!e.target.classList.contains('option'))return;g.querySelectorAll('.option').forEach(b=>b.classList.remove('selected'));e.target.classList.add('selected');data[g.dataset.key]=e.target.textContent.trim();}));
-document.querySelectorAll('.many').forEach(g=>g.addEventListener('click',e=>{if(!e.target.classList.contains('option'))return;e.target.classList.toggle('selected');data[g.dataset.key]=[...g.querySelectorAll('.selected')].map(b=>b.textContent.trim());}));
-function start(){document.getElementById('intro').style.display='none';document.getElementById('questionnaire').style.display='block';update();scrollTo(0,0)}
+document.querySelectorAll('.one').forEach(g=>g.addEventListener('click',e=>{
+ if(!e.target.classList.contains('option'))return;
+ g.querySelectorAll('.option').forEach(b=>b.classList.remove('selected'));
+ e.target.classList.add('selected');
+ if(g.dataset.key)data[g.dataset.key]=e.target.textContent.trim();
+}));
+document.querySelectorAll('.many').forEach(g=>g.addEventListener('click',e=>{
+ if(!e.target.classList.contains('option'))return;
+ e.target.classList.toggle('selected');
+ data[g.dataset.key]=[...g.querySelectorAll('.selected')].map(b=>b.textContent.trim());
+}));
+
+function getClientToken(){
+ let token=localStorage.getItem('leaderExperienceClientToken');
+ if(!token){token='LE-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);localStorage.setItem('leaderExperienceClientToken',token)}
+ return token;
+}
+async function start(){
+ if(localStorage.getItem('leaderExperienceSubmitted')==='1'){
+   alreadyMsg.style.display='block';alreadyMsg.textContent='Questo questionario risulta già compilato da questo dispositivo.';return;
+ }
+ document.getElementById('intro').style.display='none';
+ document.getElementById('questionnaire').style.display='block';update();scrollTo(0,0);
+}
 function show(i){panels.forEach((p,k)=>p.classList.toggle('active',k===i));index=i;update();scrollTo({top:0,behavior:'smooth'})}
-function next(){if(index<panels.length-1){saveDraft();show(index+1)}} 
-function prev(){if(index>0){saveDraft();show(index-1)}}
+function next(){if(index<panels.length-1)show(index+1)}
+function prev(){if(index>0)show(index-1)}
 function nextFromIdentity(){
-  const nome=document.getElementById('nome');
-  const azienda=document.getElementById('azienda');
-  [nome,azienda].forEach(x=>x.classList.remove('field-error'));
-  if(!nome.value.trim() || !azienda.value.trim()){
-    if(!nome.value.trim()) nome.classList.add('field-error');
-    if(!azienda.value.trim()) azienda.classList.add('field-error');
-    alert('Compila Nome e cognome e Condominio / Azienda.');
-    return;
-  }
-  next();
+ const nome=document.getElementById('nome'),azienda=document.getElementById('azienda');
+ [nome,azienda].forEach(x=>x.classList.remove('field-error'));
+ if(!nome.value.trim()||!azienda.value.trim()){
+   if(!nome.value.trim())nome.classList.add('field-error');
+   if(!azienda.value.trim())azienda.classList.add('field-error');
+   alert('Compila Nome e cognome e Condominio / Azienda.');return;
+ }
+ next();
 }
-function saveDraft(){
-  const draft={
-    index,
-    nome:document.getElementById('nome')?.value||'',
-    azienda:document.getElementById('azienda')?.value||'',
-    ruolo:document.getElementById('ruolo')?.value||'',
-    telefono:document.getElementById('telefono')?.value||'',
-    email:document.getElementById('email')?.value||'',
-    commento:document.getElementById('commento')?.value||'',
-    data
-  };
-  localStorage.setItem('leaderExperienceDraft',JSON.stringify(draft));
-}
-function update(){const total=panels.length-1,pct=Math.round(index/total*100);document.getElementById('fill').style.width=pct+'%';document.getElementById('plabel').textContent=index<total?`Fase ${index+1} / ${total}`:'Completato'}
+function update(){const total=panels.length-1,pct=Math.round(index/total*100);fill.style.width=pct+'%';plabel.textContent=index<total?`Fase ${index+1} / ${total}`:'Completato'}
 function selectNps(btn,v){document.querySelectorAll('#nps button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');data.nps=v}
-function contact(v){document.getElementById('contacts').style.display=v?'grid':'none'}
-async function sendFeedback(){
-  data.commento=document.getElementById('commento').value;
-  data.valutazioni={};
-  document.querySelectorAll('input[type=range]').forEach(r=>{
-    data.valutazioni[r.dataset.name]=r.value;
-  });
-  ['nome','telefono','email','azienda','ruolo'].forEach(id=>{
-    const el=document.getElementById(id);
-    data[id]=el ? el.value : '';
-  });
-  data.timestamp=new Date().toISOString();
 
-  const sendButton = document.querySelector('button[onclick="sendFeedback()"]');
-  const originalText = sendButton ? sendButton.textContent : '';
-  if(sendButton){
-    sendButton.disabled=true;
-    sendButton.textContent='Invio in corso...';
-  }
-
-  try{
-    await fetch(APPS_SCRIPT_URL,{
-      method:'POST',
-      mode:'no-cors',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify(data)
-    });
-
-    localStorage.removeItem('leaderExperienceDraft');
-    show(panels.length-1);
-  }catch(error){
-    alert('Non è stato possibile inviare il questionario. Controlla la connessione e riprova.');
-  }finally{
-    if(sendButton){
-      sendButton.disabled=false;
-      sendButton.textContent=originalText;
-    }
-  }
+function toggleTech(enabled,btn){
+ techEnabled=enabled;
+ document.querySelectorAll('#techChoice .option').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');
+ techWrap.style.display=enabled?'block':'none';
+ if(enabled&&!document.querySelector('.tech-card'))addTechnician();
 }
+function addTechnician(){
+ techCounter++;
+ const card=document.createElement('div');card.className='tech-card';
+ card.innerHTML=`
+ <div class="tech-head"><div class="tech-title">Tecnico ${techCounter}</div>${techCounter>1?'<button type="button" class="btn btn-secondary btn-small" onclick="this.closest(\'.tech-card\').remove()">Rimuovi</button>':''}</div>
+ <div class="tech-fields">
+   <input type="text" class="tech-name" placeholder="Nome e cognome del tecnico *">
+   <div class="slider">
+    <div class="sliderhead"><span>Valutazione del tecnico</span><span class="value tech-value">8.0</span></div>
+    <input type="range" class="tech-score" min="0" max="10" value="8" step=".5" oninput="this.closest('.slider').querySelector('.tech-value').textContent=Number(this.value).toFixed(1)">
+    <div class="scale"><span>Da migliorare</span><span>Eccellente</span></div>
+   </div>
+   <textarea class="tech-comment" placeholder="Commento sul tecnico (facoltativo)"></textarea>
+ </div>`;
+ techList.appendChild(card);
+}
+function nextFromTech(){
+ if(techEnabled===null){alert('Seleziona Sì oppure No.');return}
+ if(techEnabled){
+   const names=[...document.querySelectorAll('.tech-name')];
+   names.forEach(x=>x.classList.remove('field-error'));
+   if(names.some(x=>!x.value.trim())){names.filter(x=>!x.value.trim()).forEach(x=>x.classList.add('field-error'));return}
+ }
+ next();
+}
+function collectTech(){
+ if(!techEnabled)return[];
+ return [...document.querySelectorAll('.tech-card')].map(c=>({
+   nome:c.querySelector('.tech-name').value.trim(),
+   voto:Number(c.querySelector('.tech-score').value),
+   commento:c.querySelector('.tech-comment').value.trim()
+ }));
+}
+async function sendFeedback(){
+ if(data.nps===undefined){alert('Seleziona un voto da 0 a 10 nella sezione Fiducia.');return}
+ data.commento=commento.value;
+ data.valutazioni={};
+ document.querySelectorAll('#sliders input[type=range]').forEach(r=>data.valutazioni[r.dataset.name]=Number(r.value));
+ ['nome','telefono','email','azienda','ruolo'].forEach(id=>data[id]=document.getElementById(id).value.trim());
+ data.tecnici=collectTech();
+ data.clientToken=getClientToken();
 
-window.addEventListener('load',()=>{
-  try{
-    const draft=JSON.parse(localStorage.getItem('leaderExperienceDraft')||'null');
-    if(!draft) return;
-    ['nome','azienda','ruolo','telefono','email','commento'].forEach(id=>{
-      const el=document.getElementById(id);
-      if(el && draft[id]) el.value=draft[id];
-    });
-  }catch(e){}
-});
-
+ sendBtn.disabled=true;sendMsg.textContent='Invio in corso...';sendMsg.className='note';
+ try{
+   const r=await fetch(APPS_SCRIPT_URL,{
+     method:'POST',
+     headers:{'Content-Type':'text/plain;charset=utf-8'},
+     body:JSON.stringify(data),
+     redirect:'follow'
+   });
+   const raw=await r.text();
+   let j;
+   try{j=JSON.parse(raw)}catch(_){throw new Error('Risposta Apps Script non valida. Pubblica una nuova versione del deployment.')}
+   if(!j.ok)throw new Error(j.error||'Invio non riuscito.');
+   localStorage.setItem('leaderExperienceSubmitted','1');
+   show(panels.length-1);
+ }catch(err){
+   sendMsg.textContent=err.message;sendMsg.className='note error';sendBtn.disabled=false;
+ }
+}
 </script>
 </body>
 </html>
